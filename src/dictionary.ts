@@ -316,5 +316,5 @@ export async function createDictionary(options?: DictionaryOptions): Promise<Dic
   return Dictionary.create(options);
 }
 
-export { normalizeForm, primaryTranslation, tokenizeAt } from "./normalize.js";
+export { normalizeForm, primaryTranslation, tokenizeAt, transliterateInput } from "./normalize.js";
 export type * from "./types.js";

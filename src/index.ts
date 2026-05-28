@@ -4,6 +4,7 @@ export {
   normalizeForm,
   primaryTranslation,
   tokenizeAt,
+  transliterateInput,
 } from "./dictionary.js";
 
 export type {

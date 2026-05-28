@@ -1,9 +1,6 @@
 import type { DictionaryEntry } from "./types.js";
 
-/** Нормализация аварского текста для поиска. */
-export function normalizeForm(form: string): string {
-  return form.trim().toLowerCase();
-}
+export { normalizeForm, transliterateInput } from "./translit.js";
 
 /** Разделители слов в аварском тексте. */
 const WORD_BOUNDARY = /[^\p{L}\p{M}\p{N}'\-]+/u;
