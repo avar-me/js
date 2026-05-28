@@ -1,0 +1,40 @@
+{
+  "name": "@avar/dict",
+  "version": "0.1.0",
+  "description": "Встраиваемая библиотека аварско-русского словаря с подсказками перевода",
+  "homepage": "https://js.avar.me",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/avar-me/js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/avar-me/js/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./dictionary.json": "./dist/dictionary.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build:dict": "node scripts/build-dict.mjs",
+    "build:lib": "tsup src/index.ts --format esm,cjs --dts --clean",
+    "build": "npm run build:lib && npm run build:dict",
+    "dev": "tsup src/index.ts --format esm --dts --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "tsup": "^8.4.0",
+    "typescript": "^5.8.3"
+  },
+  "license": "MIT"
+}

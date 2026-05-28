@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@avar/dict — аварско-русский словарь</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 720px;
+        margin: 40px auto;
+        padding: 0 16px;
+        color: #18181b;
+        line-height: 1.5;
+      }
+      textarea {
+        width: 100%;
+        min-height: 120px;
+        padding: 12px;
+        font-size: 16px;
+        line-height: 1.5;
+        border: 1px solid #d4d4d8;
+        border-radius: 8px;
+        resize: vertical;
+      }
+      .hint {
+        margin-top: 16px;
+        padding: 12px;
+        background: #f4f4f5;
+        border-radius: 8px;
+        font-size: 14px;
+        min-height: 48px;
+      }
+      code {
+        background: #e4e4e7;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.9em;
+      }
+      a {
+        color: #2563eb;
+      }
+      .links {
+        margin-top: 24px;
+        font-size: 14px;
+        color: #52525b;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Аварско-русский словарь</h1>
+    <p>
+      Встраиваемая JS-библиотека для подсказок перевода при вводе текста на аварском.
+      Начните печатать — над словом появится перевод.
+    </p>
+    <textarea id="editor" placeholder="Например: аб дир къалам буго"></textarea>
+    <div class="hint" id="custom-hint">Подсказка API: …</div>
+    <p class="links">
+      <a href="https://github.com/avar-me/js">Исходный код</a>
+      · CDN: <code>/dist/index.js</code>, <code>/dist/dictionary.json</code>
+    </p>
+
+    <script type="module">
+      import { createDictionary } from "./dist/index.js";
+
+      const dict = await createDictionary({ url: "./dist/dictionary.json" });
+      const editor = document.getElementById("editor");
+      const hintEl = document.getElementById("custom-hint");
+
+      dict.attach(editor, {
+        mode: "prefix",
+        onHint(result, ctx) {
+          if (!result?.entries.length) {
+            hintEl.textContent = ctx.word ? `«${ctx.word}» — не найдено` : "Подсказка API: …";
+            return;
+          }
+          const lines = result.entries.slice(0, 2).map((e) => {
+            const tr = e.senses?.find((s) => s.text)?.text ?? e.word;
+            return `${e.word} — ${tr}`;
+          });
+          hintEl.textContent = lines.join(" · ");
+        },
+      });
+    </script>
+  </body>
+</html>
